@@ -122,13 +122,13 @@ readOnlyRootFilesystem: true
 {{- end -}}
 
 {{- /* These are the pod-level defaults used for all workloads in this chart */ -}}
-{{- define "nriKubernetes.securityContext.podDefaults" -}}
+{{- define "newrelic-infrastructure.securityContext.podDefaults" -}}
 fsGroup: 1000
 {{- end -}}
 
 
 {{- define "nriKubernetes.securityContext.pod" -}}
-{{- $defaults := fromYaml ( include "nriKubernetes.securityContext.podDefaults" . ) -}}
+{{- $defaults := fromYaml ( include "newrelic-infrastructure.securityContext.podDefaults" . ) -}}
 {{- $commonLibrary := include "newrelic.common.securityContext.pod" . | fromYaml -}}
 
 {{- if $commonLibrary -}}

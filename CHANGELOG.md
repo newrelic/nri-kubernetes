@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### bugfix
+- Rename `nriKubernetes.securityContext.podDefaults` template to `newrelic-infrastructure.securityContext.podDefaults` so it no longer overrides nri-kube-events' pod security context (`runAsNonRoot`, `runAsUser`) inside nri-bundle @NRhzhao [#1576](https://github.com/newrelic/nri-kubernetes/pull/1576)
+
 ## v5.0.2 - 2026-11-30
 
 ### ⛓️ Dependencies
