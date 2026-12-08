@@ -10,8 +10,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### enhancement
 - Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the integration can run with `automountServiceAccountToken: false` (for example on EKS Fargate). When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the `kubelet`, `ksm` and `controlplane` containers. @danielstokes [1579](https://github.com/newrelic/nri-kubernetes/pull/1579)
 
-### bugfix
+## v5.0.3 - 2026-12-07
+
+### 🐞 Bug fixes
 - Rename `nriKubernetes.securityContext.podDefaults` template to `newrelic-infrastructure.securityContext.podDefaults` so it no longer overrides nri-kube-events' pod security context (`runAsNonRoot`, `runAsUser`) inside nri-bundle @NRhzhao [#1576](https://github.com/newrelic/nri-kubernetes/pull/1576)
+
+### ⛓️ Dependencies
+- Updated go non-major dependencies
+- Updated go 0.x dependencies
+- Updated go module directive to v1.27.4
+- Updated alpine to v3.25.0
 
 ## v5.0.2 - 2026-11-30
 
@@ -24,6 +32,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Updated go non-major dependencies
 
 ## v5.0.0 - 2026-11-16
+
+### 🚀 Enhancements
+- Add `gkeAutopilotAllowlist` value to restore privileged/host access on GKE Autopilot. [#1526](https://github.com/newrelic/nri-kubernetes/pull/1526)
 
 ### dependency
 - Update golang.org/x/net to v0.62.0 @dbudziwojski [#1554](https://github.com/newrelic/nri-kubernetes/pull/1554)
@@ -162,7 +173,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### 🚀 Enhancements
 - Allow configuring passthrough environment variables for On-host integrations via `kubelet.extraPassthroughEnv`. Resolves #1491. @dbudziwojski [#1513](https://github.com/newrelic/nri-kubernetes/pull/1513)
-- Add `gkeAutopilotAllowlist` value to restore privileged/host access on GKE Autopilot. [#1526](https://github.com/newrelic/nri-kubernetes/pull/1526)
 
 ## v4.4.1 - 2026-07-20
 
