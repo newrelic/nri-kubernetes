@@ -61,6 +61,9 @@ spec:
       priorityClassName: {{ . }}
       {{- end }}
       serviceAccountName: {{ include "newrelic.common.serviceAccount.name" $ }}
+      {{- with include "nriKubernetes.automountServiceAccountToken" $ }}
+      {{ . }}
+      {{- end }}
       {{- if include "nriKubernetes.windows.privileged" $ }}
       hostNetwork: true
       {{- end }}
@@ -121,6 +124,9 @@ spec:
             - name: nri-kubernetes-config
               mountPath: /etc/newrelic-infra/nri-kubernetes.yml
               subPath: nri-kubernetes.yml
+            {{- if include "nriKubernetes.projectedToken.enabled" $ }}
+            {{- include "nriKubernetes.projectedToken.volumeMount" (dict "context" $ "windows" true) | nindent 12 }}
+            {{- end }}
             {{- with $.Values.kubelet.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -250,6 +256,9 @@ spec:
         - name: nri-integrations-cfg-volume
           configMap:
             name: {{ include "nriKubernetes.kubelet.fullname.integrations" $ }}
+        {{- if include "nriKubernetes.projectedToken.enabled" $ }}
+        {{- include "nriKubernetes.projectedToken.volume" $ | nindent 8 }}
+        {{- end }}
         {{- with $.Values.kubelet.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### enhancement
+- Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the integration can run with `automountServiceAccountToken: false` (for example on EKS Fargate). When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the `kubelet`, `ksm` and `controlplane` containers.
+
 ### bugfix
 - Rename `nriKubernetes.securityContext.podDefaults` template to `newrelic-infrastructure.securityContext.podDefaults` so it no longer overrides nri-kube-events' pod security context (`runAsNonRoot`, `runAsUser`) inside nri-bundle @NRhzhao [#1576](https://github.com/newrelic/nri-kubernetes/pull/1576)
 

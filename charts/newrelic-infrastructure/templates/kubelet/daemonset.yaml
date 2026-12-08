@@ -50,6 +50,9 @@ spec:
         {{- . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "newrelic.common.serviceAccount.name" . }}
+      {{- with include "nriKubernetes.automountServiceAccountToken" . }}
+      {{ . }}
+      {{- end }}
       hostNetwork: {{ include "nriKubernetes.kubelet.hostNetwork.value" . }}
       {{- if include "nriKubernetes.kubelet.hostNetwork" . }}
       dnsPolicy: ClusterFirstWithHostNet
@@ -112,6 +115,9 @@ spec:
             - name: host-proc
               mountPath: /host/proc
               readOnly: true
+            {{- end }}
+            {{- if include "nriKubernetes.projectedToken.enabled" . }}
+            {{- include "nriKubernetes.projectedToken.volumeMount" (dict "context" . "windows" false) | nindent 12 }}
             {{- end }}
             {{- with .Values.kubelet.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
@@ -266,6 +272,9 @@ spec:
         - name: nri-integrations-cfg-volume
           configMap:
             name: {{ include "nriKubernetes.kubelet.fullname.integrations" . }}
+        {{- if include "nriKubernetes.projectedToken.enabled" . }}
+        {{- include "nriKubernetes.projectedToken.volume" . | nindent 8 }}
+        {{- end }}
         {{- with .Values.kubelet.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
