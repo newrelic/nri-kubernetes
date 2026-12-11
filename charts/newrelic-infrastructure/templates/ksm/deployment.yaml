@@ -49,6 +49,9 @@ spec:
         {{- . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "newrelic.common.serviceAccount.name" . }}
+      {{- with include "nriKubernetes.automountServiceAccountToken" . }}
+      {{ . }}
+      {{- end }}
       hostNetwork: {{ include "nriKubernetes.ksm.hostNetwork.value" . }}
       {{- if include "nriKubernetes.ksm.hostNetwork" . }}
       dnsPolicy: ClusterFirstWithHostNet
@@ -92,6 +95,9 @@ spec:
             - name: nri-kubernetes-config
               mountPath: /etc/newrelic-infra/nri-kubernetes.yml
               subPath: nri-kubernetes.yml
+            {{- if include "nriKubernetes.projectedToken.enabled" . }}
+            {{- include "nriKubernetes.projectedToken.volumeMount" (dict "context" . "windows" false) | nindent 12 }}
+            {{- end }}
             {{- with .Values.ksm.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -176,6 +182,9 @@ spec:
             items:
               - key: newrelic-infra.yml
                 path: newrelic-infra.yml
+        {{- if include "nriKubernetes.projectedToken.enabled" . }}
+        {{- include "nriKubernetes.projectedToken.volume" . | nindent 8 }}
+        {{- end }}
         {{- with .Values.ksm.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### enhancement
+- Add `automountServiceAccountToken` and `projectedServiceAccountToken` chart values so the integration can run with `automountServiceAccountToken: false` (for example on EKS Fargate). When enabled, a short-lived projected token, the cluster CA and the namespace are mounted only in the `kubelet`, `ksm` and `controlplane` containers. @danielstokes [1579](https://github.com/newrelic/nri-kubernetes/pull/1579)
+
 ## v5.0.3 - 2026-12-07
 
 ### 🐞 Bug fixes
