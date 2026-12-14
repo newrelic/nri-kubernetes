@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+## v5.0.4 - 2026-12-14
+
+### ⛓️ Dependencies
+- Updated go module directive to v1.27.5
+- Updated go 0.x dependencies
+- Updated go non-major dependencies
+- Updated k8s.io/utils digest
+
 ## v5.0.3 - 2026-12-07
 
 ### 🐞 Bug fixes
