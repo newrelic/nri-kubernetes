@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
+### 🚀 Enhancements
+- Reduce the size of the `nri-kubernetes` Linux image by about 60%: the binary is stripped of symbols and debug info, copied once instead of being duplicated in a second layer, and no longer leaves an apk index cache behind
+
 ## v5.0.4 - 2026-12-14
 
 ### ⛓️ Dependencies

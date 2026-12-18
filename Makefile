@@ -19,7 +19,7 @@ BUILD_DATE := $(shell date)
 TAG ?= dev
 COMMIT ?= $(shell git rev-parse HEAD || echo "unknown")
 
-LDFLAGS ?= -ldflags="-X 'main.integrationVersion=$(TAG)' -X 'main.gitCommit=$(COMMIT)' -X 'main.buildDate=$(BUILD_DATE)' "
+LDFLAGS ?= -ldflags="-s -w -X 'main.integrationVersion=$(TAG)' -X 'main.gitCommit=$(COMMIT)' -X 'main.buildDate=$(BUILD_DATE)' "
 
 ifneq ($(strip $(GOOS)), )
 BINARY_NAME := $(BINARY_NAME)-$(GOOS)
@@ -56,7 +56,7 @@ codespell: ## Runs spell checking.
 .PHONY: compile
 compile:
 	@echo "[compile] Building $(BINARY_NAME)"
-	CGO_ENABLED=$(CGO_ENABLED) go build $(LDFLAGS) -o $(BIN_DIR)/$(BINARY_NAME) ./cmd/nri-kubernetes
+	CGO_ENABLED=$(CGO_ENABLED) go build -trimpath $(LDFLAGS) -o $(BIN_DIR)/$(BINARY_NAME) ./cmd/nri-kubernetes
 
 
 .PHONY: compile-multiarch
