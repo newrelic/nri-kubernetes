@@ -3,7 +3,7 @@ FROM alpine:3.25.1
 ARG TARGETOS
 ARG TARGETARCH
 
-RUN apk update && apk upgrade --no-cache && apk add --no-cache tini curl bind-tools
+RUN apk upgrade --no-cache && apk add --no-cache tini curl bind-tools
 
 COPY --chmod=755 bin/nri-kubernetes-${TARGETOS}-${TARGETARCH} /bin/nri-kubernetes
 
